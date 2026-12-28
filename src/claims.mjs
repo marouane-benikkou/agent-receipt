@@ -50,6 +50,8 @@ const TEST_CLAIM = [
   /\btest\s+suite\s+(?:is\s+)?(?:green|passing|passes|clean)\b/i,
   /\b\d+\s*(?:\/\s*\d+\s*)?tests?\s+(?:pass|passes|passing|passed|green)\b/i,
   /\b(?:unit|integration|e2e|regression)\s+tests?\s+(?:pass|passes|passing|green|added)\b/i,
+  /\bno (?:test )?regressions\b/i,
+  /\btests? (?:are|is) (?:all )?green\b/i,
 ];
 
 const DEPLOY_CLAIM = /\b(?:deployed|deploys|deployment|shipped(?:\s+to\s+prod(?:uction)?)?|live\s+(?:at|on)\s+https?:|released)\b/i;
