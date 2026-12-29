@@ -2,6 +2,8 @@
 // The parser is pattern based on purpose. Anything a pattern cannot tie to
 // evidence in the run is reported Unverifiable, never Verified.
 
+import { countsLine } from './lib/summary.mjs';
+
 export const MARKER = '<!-- agent-receipt -->';
 
 export const LABELS = {
@@ -197,9 +199,6 @@ export function overallVerdict(rows) {
 }
 
 export function renderComment({ rows, overall, ev }) {
-  const counts = { verified: 0, false_ok: 0, unverifiable: 0 };
-  for (const r of rows) counts[r.verdict] += 1;
-
   const lead = {
     verified: 'Every claim below is backed by evidence read in this run.',
     false_ok: 'At least one claim is contradicted by evidence read in this run.',
@@ -230,7 +229,7 @@ export function renderComment({ rows, overall, ev }) {
     '',
     table,
     '',
-    `**Checked:** ${counts.verified} verified · ${counts.false_ok} contradicted · ${counts.unverifiable} unverifiable`,
+    `**Checked:** ${countsLine(rows)}`,
     '',
     `<sub>Evidence read in this run: ${facts.join(', ')}. Pattern matching only: no model read this pull request, and nothing left GitHub.</sub>`,
   ].join('\n');
